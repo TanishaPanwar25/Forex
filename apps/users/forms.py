@@ -90,7 +90,9 @@ class UserKYCForm(forms.ModelForm):
     def save(self, commit=True):
         instance = super().save(commit=False)
         if self.instance.pk:
-            stored = UserKYC.objects.get(pk=self.instance.pk)
+            stored = None
+            if self.instance.pk:
+                stored = UserKYC.objects.filter(pk=self.instance.pk).first()
             if not self.cleaned_data.get("pan_number"):
                 instance.pan_number = stored.pan_number
             if not self.cleaned_data.get("document_number"):
