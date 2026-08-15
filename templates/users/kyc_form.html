@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}KYC · Forex CRM{% endblock %}
+{% block content %}<div class="custom-container py-4"><h1 class="h3 mb-4">{% if object %}Edit{% else %}Add{% endif %} KYC</h1><div class="card card-lg"><div class="card-body"><p class="text-muted">Identity numbers are encrypted at rest and are not displayed after saving.</p><form method="post" enctype="multipart/form-data">{% csrf_token %}{% for field in form %}<div class="mb-3">{{ field.label_tag }}{{ field }}{% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>{% endfor %}<button class="btn btn-primary">Save KYC</button></form></div></div></div>{% endblock %}

@@ -1,0 +1,19 @@
+{% load static %}
+<div class="navbar-glass navbar navbar-expand-lg px-0 px-lg-4">
+  <div class="container-fluid px-lg-0">
+    <div class="d-flex align-items-center gap-2">
+    <button class="btn btn-ghost btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample" aria-label="Open navigation"><i class="ti ti-menu-2"></i></button>
+    <a class="sidebar-toggle btn btn-ghost btn-icon d-none d-lg-inline-flex" href="javascript:void(0)" aria-label="Toggle sidebar"><i class="ti ti-layout-sidebar-left-collapse"></i></a>
+    <a class="d-flex align-items-center gap-2 text-decoration-none" href="{% url 'dashboard:home' %}"><img src="{% static 'assets/images/brand/logo/logo-icon.svg' %}" alt="Forex CRM" height="30"><span class="fw-bold fs-4 site-logo-text">Forex CRM</span></a>
+  </div>
+    <div class="ms-auto d-flex align-items-center gap-2">
+      <div class="dropdown"><button class="btn btn-ghost btn-icon rounded-circle" type="button" data-bs-toggle="dropdown" aria-label="Theme settings"><i class="ti ti-sun"></i></button><ul class="dropdown-menu dropdown-menu-end shadow"><li><button class="dropdown-item" data-bs-theme-value="light">Light</button></li><li><button class="dropdown-item" data-bs-theme-value="dark">Dark</button></li><li><button class="dropdown-item" data-bs-theme-value="auto">Auto</button></li></ul></div>
+      {% if request.user.is_authenticated %}
+        <form method="post" action="{% url 'accounts:sign_out' %}">
+          {% csrf_token %}
+          <button class="btn btn-ghost" type="submit">Logout</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
